@@ -1,0 +1,118 @@
+<app-site-header></app-site-header>
+
+<main class="admin-main">
+  <a class="admin-back" routerLink="/releases">
+    <span aria-hidden="true">←</span> Back to app releases
+  </a>
+
+  <section class="admin-intro" aria-labelledby="admin-heading">
+    <p class="eyebrow">FORMA ADMINISTRATION</p>
+    <h1 id="admin-heading">Manage app releases.</h1>
+    <p>Sign in with an administrator account to publish the latest GitHub release to the website.</p>
+  </section>
+
+  @if (errorMessage) {
+    <p class="notice notice-error" role="alert">{{ errorMessage }}</p>
+  }
+
+  @if (!accessToken) {
+    <form class="admin-card" (ngSubmit)="login()">
+      <h2>Administrator sign in</h2>
+      <label>
+        Email
+        <input
+          type="email"
+          name="email"
+          [(ngModel)]="email"
+          autocomplete="username"
+          required
+        />
+      </label>
+      <label>
+        Password
+        <input
+          type="password"
+          name="password"
+          [(ngModel)]="password"
+          autocomplete="current-password"
+          required
+        />
+      </label>
+      <button class="button" type="submit" [disabled]="busy">
+        {{ busy ? 'Verifying…' : 'Sign in' }}
+      </button>
+      <p class="form-hint">Only accounts with the backend ADMIN role can access release publishing.</p>
+    </form>
+  } @else {
+    <form class="admin-card" (ngSubmit)="syncRelease()">
+      <div class="card-heading">
+        <h2>Sync latest GitHub release</h2>
+        <button class="text-button" type="button" (click)="logout()">Sign out</button>
+      </div>
+      <p class="form-hint">
+        The backend reads the latest published release and checks for its configured APK asset.
+        Version codes must increase with each new release.
+      </p>
+
+      <div class="form-grid">
+        <label>
+          Version code
+          <input
+            type="number"
+            name="versionCode"
+            [(ngModel)]="versionCode"
+            min="1"
+            max="2100000000"
+            step="1"
+            required
+          />
+        </label>
+        <label>
+          Minimum supported version code
+          <input
+            type="number"
+            name="minimumSupportedVersionCode"
+            [(ngModel)]="minimumSupportedVersionCode"
+            min="0"
+            [max]="versionCode ?? 2100000000"
+            step="1"
+            required
+          />
+        </label>
+      </div>
+
+      <label>
+        SHA-256 checksum <span class="optional">(only needed if GitHub has no asset digest)</span>
+        <input
+          type="text"
+          name="sha256"
+          [(ngModel)]="sha256"
+          maxlength="64"
+          pattern="[A-Fa-f0-9]{64}"
+          autocomplete="off"
+        />
+      </label>
+
+      <label class="checkbox-label">
+        <input type="checkbox" name="forceUpdate" [(ngModel)]="forceUpdate" />
+        Require users below the minimum version to update
+      </label>
+
+      <button class="button" type="submit" [disabled]="busy">
+        {{ busy ? 'Checking GitHub…' : 'Sync release' }}
+      </button>
+    </form>
+
+    @if (result) {
+      <section class="notice notice-success" aria-live="polite">
+        <h2>{{ result.created ? 'Release published' : 'Release details refreshed' }}</h2>
+        <p>
+          {{ result.release.versionName }} — build {{ result.release.versionCode }} is now
+          available to visitors.
+        </p>
+      </section>
+    }
+  }
+</main>
+
+<app-site-footer></app-site-footer>

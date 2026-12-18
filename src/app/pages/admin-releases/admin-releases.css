@@ -1,0 +1,184 @@
+:host {
+  display: block;
+}
+
+.admin-main {
+  width: min(760px, calc(100% - 48px));
+  min-height: calc(100vh - 166px);
+  margin: 0 auto;
+  padding-block: 35px 75px;
+}
+
+.admin-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 48px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.admin-back:hover,
+.text-button:hover {
+  color: var(--green);
+}
+
+.admin-intro {
+  margin-bottom: 32px;
+}
+
+.admin-intro .eyebrow {
+  margin-bottom: 14px;
+}
+
+.admin-intro h1 {
+  margin-bottom: 13px;
+  font-size: clamp(38px, 7vw, 58px);
+}
+
+.admin-intro > p:last-child,
+.form-hint {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.admin-card {
+  display: grid;
+  gap: 20px;
+  padding: clamp(24px, 5vw, 40px);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: 0 24px 60px #00000030;
+}
+
+.admin-card h2 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 22px;
+}
+
+.admin-card label {
+  display: grid;
+  gap: 9px;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.admin-card input:not([type='checkbox']) {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 13px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  outline: none;
+  background: var(--background);
+  color: var(--ink);
+  font: inherit;
+}
+
+.admin-card input:focus {
+  border-color: var(--green);
+}
+
+.admin-card .button {
+  justify-self: start;
+  cursor: pointer;
+}
+
+.admin-card .button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+  transform: none;
+}
+
+.card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.text-button {
+  padding: 8px 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+}
+
+.form-hint {
+  margin: -10px 0 0;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.optional {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.checkbox-label {
+  display: flex !important;
+  align-items: center;
+  gap: 10px !important;
+}
+
+.checkbox-label input {
+  accent-color: var(--green);
+}
+
+.notice {
+  margin-top: 20px;
+  padding: 17px 20px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.notice h2 {
+  margin: 0 0 5px;
+  color: inherit;
+  font-size: 16px;
+}
+
+.notice p {
+  margin: 0;
+}
+
+.notice-error {
+  border-color: #9c4d4d;
+  background: #4a2020;
+  color: #ffd1d1;
+}
+
+.notice-success {
+  border-color: #587a35;
+  background: #26351c;
+  color: #d7f0bc;
+}
+
+@media (max-width: 600px) {
+  .admin-main {
+    width: calc(100% - 36px);
+    padding-block: 25px 60px;
+  }
+
+  .admin-back {
+    margin-bottom: 35px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
