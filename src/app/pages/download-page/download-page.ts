@@ -37,8 +37,6 @@ export class DownloadPage implements AfterViewInit, OnDestroy {
           { threshold: 0.15, rootMargin: '0px 0px -6% 0px' },
         );
 
-  protected readonly appRepository = 'https://github.com/Eng-FaresTahseen/Forma';
-  protected readonly backendRepository = 'https://github.com/Eng-FaresTahseen/Forma_Backend';
   protected readonly features: FeatureContent[] = [
     {
       id: 'nutrition',
