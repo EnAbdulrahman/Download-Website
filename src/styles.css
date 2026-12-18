@@ -2,11 +2,15 @@
 @import './app/app.css';
 
 :root {
-  color-scheme: light;
-  --green: #355b46;
-  --green-dark: #294a38;
-  --ink: #1e2b23;
-  --muted: #6d756d;
+  color-scheme: dark;
+  --green: #bef64a;
+  --green-dark: #a7db36;
+  --ink: #f4f3f5;
+  --muted: #a6a2ad;
+  --background: #111014;
+  --surface: #1b1920;
+  --surface-raised: #24212a;
+  --border: #34313a;
   font-family: 'Segoe UI', sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -22,10 +26,10 @@
 body {
   min-width: 320px;
   margin: 0;
-  background: #fbfbf8;
+  background: var(--background);
 }
 
 ::selection {
-  background: #dbe8d5;
-  color: var(--ink);
+  background: var(--green);
+  color: var(--background);
 }

@@ -1,0 +1,20 @@
+import { Routes } from '@angular/router';
+import { AppReleases } from './pages/app-releases/app-releases';
+import { DownloadPage } from './pages/download-page/download-page';
+
+export const appRoutes: Routes = [
+  {
+    path: '',
+    component: DownloadPage,
+    title: 'Forma — Get the app',
+  },
+  {
+    path: 'releases',
+    component: AppReleases,
+    title: 'Forma — App releases',
+  },
+  {
+    path: '**',
+    redirectTo: '',
+  },
+];
