@@ -1,0 +1,31 @@
+/* You can add global styles to this file, and also import other style files */
+@import './app/app.css';
+
+:root {
+  color-scheme: light;
+  --green: #355b46;
+  --green-dark: #294a38;
+  --ink: #1e2b23;
+  --muted: #6d756d;
+  font-family: 'Segoe UI', sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  background: #fbfbf8;
+}
+
+::selection {
+  background: #dbe8d5;
+  color: var(--ink);
+}
