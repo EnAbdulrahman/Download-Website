@@ -1,0 +1,127 @@
+:host {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(40px, 8vw, 100px);
+  padding-block: 48px;
+  border-top: 1px solid var(--border);
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 600ms ease,
+    transform 600ms ease;
+}
+
+:host(.is-visible) {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+:host(.feature-row-reverse) .feature-visual {
+  order: 2;
+}
+
+:host(.feature-row-reverse) .feature-copy {
+  order: 1;
+}
+
+.feature-visual {
+  position: relative;
+  display: grid;
+  justify-items: center;
+}
+
+.feature-screenshot {
+  display: block;
+  height: 440px;
+  width: auto;
+  max-width: 100%;
+  border: 1px solid #34313a;
+  border-radius: 25px;
+  background: var(--surface);
+  box-shadow: 0 24px 60px #00000040;
+  object-fit: cover;
+  transition: transform 450ms ease;
+}
+
+:host(:hover) .feature-screenshot {
+  transform: translateY(-4px);
+}
+
+.feature-index {
+  position: absolute;
+  right: max(8%, calc(50% - 130px));
+  bottom: 14px;
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: #1b1920e8;
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.feature-copy {
+  max-width: 430px;
+}
+
+.feature-label {
+  margin-bottom: 14px;
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 1.5px;
+}
+
+.feature-copy h3 {
+  margin: 0 0 14px;
+  color: var(--ink);
+  font-size: clamp(28px, 3.2vw, 38px);
+  font-weight: 600;
+  letter-spacing: -1.4px;
+  line-height: 1.15;
+}
+
+.feature-copy > p:last-child {
+  margin: 0;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+@media (max-width: 760px) {
+  :host {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    padding-block: 35px;
+  }
+
+  :host(.feature-row-reverse) .feature-visual,
+  :host(.feature-row-reverse) .feature-copy {
+    order: initial;
+  }
+
+  .feature-screenshot {
+    height: 390px;
+  }
+
+  .feature-copy {
+    max-width: 520px;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .feature-index {
+    right: calc(50% - 102px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host {
+    opacity: 1;
+    transform: none;
+  }
+}

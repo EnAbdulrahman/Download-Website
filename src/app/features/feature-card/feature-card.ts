@@ -13,6 +13,7 @@ export interface FeatureContent {
 
 @Component({
   selector: 'app-feature-card',
+  styleUrl: './feature-card.css',
   templateUrl: './feature-card.html',
 })
 export class FeatureCard {

@@ -1,0 +1,177 @@
+:host {
+  display: block;
+}
+
+.releases-main {
+  width: min(760px, calc(100% - 48px));
+  min-height: calc(100vh - 166px);
+  margin: 0 auto;
+  padding-block: 35px 75px;
+}
+
+.release-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 48px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.release-back:hover {
+  color: var(--green);
+}
+
+.releases-intro {
+  margin-bottom: 32px;
+}
+
+.releases-intro .eyebrow {
+  margin-bottom: 14px;
+}
+
+.releases-intro h1 {
+  margin-bottom: 13px;
+  font-size: clamp(42px, 7vw, 64px);
+}
+
+.releases-intro > p:last-child {
+  margin: 0;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.release-card {
+  padding: clamp(24px, 5vw, 40px);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: 0 24px 60px #00000030;
+}
+
+.release-card-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.release-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 1.5px;
+}
+
+.release-label .status-dot {
+  background: var(--green);
+  box-shadow: 0 0 0 4px #bef64a20;
+}
+
+.release-card h2 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 32px;
+}
+
+.release-card h2 span {
+  color: var(--green);
+}
+
+.release-platform {
+  flex-shrink: 0;
+  padding: 8px 11px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.release-description {
+  margin: 22px 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.release-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 30px;
+  padding-block: 19px;
+  border-block: 1px solid var(--border);
+}
+
+.release-details span {
+  display: grid;
+  gap: 5px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.release-details strong {
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.release-download {
+  min-width: 190px;
+  margin-top: 24px;
+}
+
+.release-note {
+  margin: 22px 0 0;
+  padding: 14px 16px;
+  border: 1px solid #73633266;
+  border-radius: 10px;
+  background: #7363321c;
+  color: #d7c88e;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.install-hint {
+  max-width: 610px;
+  margin: 22px auto 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  .releases-main {
+    width: min(100% - 36px, 540px);
+    padding-block: 25px 60px;
+  }
+
+  .release-back {
+    margin-bottom: 35px;
+  }
+
+  .release-card-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+  }
+}
+
+@media (max-width: 440px) {
+  .releases-main {
+    width: calc(100% - 32px);
+  }
+
+  .release-details {
+    gap: 14px 20px;
+  }
+}

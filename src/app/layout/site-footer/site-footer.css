@@ -1,0 +1,44 @@
+:host {
+  display: block;
+}
+
+.site-footer {
+  width: min(1120px, calc(100% - 48px));
+  min-height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-inline: auto;
+  border-top: 1px solid var(--border);
+  color: #82877e;
+  font-size: 12px;
+}
+
+.footer-brand {
+  font-size: 16px;
+}
+
+.footer-brand .brand-logo {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+}
+
+@media (max-width: 760px) {
+  .site-footer {
+    width: min(100% - 36px, 540px);
+  }
+}
+
+@media (max-width: 440px) {
+  .site-footer {
+    width: calc(100% - 32px);
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-block: 17px;
+  }
+
+  .site-footer > span:nth-child(2) {
+    display: none;
+  }
+}

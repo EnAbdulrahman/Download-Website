@@ -7,12 +7,13 @@ import {
   ViewChildren,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { PhonePreview } from '../../components/phone-preview/phone-preview';
 import { FeatureCard, FeatureContent } from '../../features/feature-card/feature-card';
 import { SiteFooter } from '../../layout/site-footer/site-footer';
 import { SiteHeader } from '../../layout/site-header/site-header';
 
 @Component({
-  imports: [FeatureCard, RouterLink, SiteFooter, SiteHeader],
+  imports: [FeatureCard, PhonePreview, RouterLink, SiteFooter, SiteHeader],
   selector: 'app-download-page',
   styleUrl: './download-page.css',
   templateUrl: './download-page.html',
