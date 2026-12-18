@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { SiteFooter } from '../../layout/site-footer/site-footer';
@@ -18,10 +18,10 @@ export class AdminReleases implements OnInit {
   minimumSupportedVersionCode = 0;
   forceUpdate = false;
   sha256 = '';
-  accessToken: string | null = null;
-  result: SyncReleaseResponse | null = null;
-  errorMessage: string | null = null;
-  busy = false;
+  accessToken = signal<string | null>(null);
+  result = signal<SyncReleaseResponse | null>(null);
+  errorMessage = signal<string | null>(null);
+  busy = signal(false);
 
   constructor(private readonly releaseApi: ReleaseApi) {}
 
@@ -31,39 +31,39 @@ export class AdminReleases implements OnInit {
       return;
     }
 
-    this.busy = true;
+    this.busy.set(true);
     this.releaseApi
       .verifyAdmin(token)
       .then(() => {
-        this.accessToken = token;
+        this.accessToken.set(token);
       })
       .catch((error: unknown) => {
         sessionStorage.removeItem('forma-admin-access-token');
-        this.errorMessage = this.messageFor(error);
+        this.errorMessage.set(this.messageFor(error));
       })
       .finally(() => {
-        this.busy = false;
+        this.busy.set(false);
       });
   }
 
   async login(): Promise<void> {
-    this.errorMessage = null;
-    this.busy = true;
+    this.errorMessage.set(null);
+    this.busy.set(true);
     try {
       const token = await this.releaseApi.loginAsAdmin(this.email, this.password);
       sessionStorage.setItem('forma-admin-access-token', token);
-      this.accessToken = token;
+      this.accessToken.set(token);
       this.password = '';
     } catch (error: unknown) {
-      this.errorMessage = this.messageFor(error);
+      this.errorMessage.set(this.messageFor(error));
     } finally {
-      this.busy = false;
+      this.busy.set(false);
     }
   }
 
   async syncRelease(): Promise<void> {
-    this.errorMessage = null;
-    this.result = null;
+    this.errorMessage.set(null);
+    this.result.set(null);
 
     if (
       this.versionCode === null ||
@@ -73,16 +73,17 @@ export class AdminReleases implements OnInit {
       this.minimumSupportedVersionCode < 0 ||
       this.minimumSupportedVersionCode > this.versionCode
     ) {
-      this.errorMessage = 'Enter a valid version code and a minimum supported version no greater than it.';
+      this.errorMessage.set('Enter a valid version code and a minimum supported version no greater than it.');
       return;
     }
 
-    if (!this.accessToken) {
-      this.errorMessage = 'Please log in again before syncing a release.';
+    const token = this.accessToken();
+    if (!token) {
+      this.errorMessage.set('Please log in again before syncing a release.');
       return;
     }
 
-    this.busy = true;
+    this.busy.set(true);
     try {
       const request = {
         versionCode: this.versionCode,
@@ -90,18 +91,18 @@ export class AdminReleases implements OnInit {
         forceUpdate: this.forceUpdate,
         ...(this.sha256.trim() ? { sha256: this.sha256.trim() } : {}),
       };
-      this.result = await this.releaseApi.syncRelease(this.accessToken, request);
+      this.result.set(await this.releaseApi.syncRelease(token, request));
     } catch (error: unknown) {
-      this.errorMessage = this.messageFor(error);
+      this.errorMessage.set(this.messageFor(error));
     } finally {
-      this.busy = false;
+      this.busy.set(false);
     }
   }
 
   logout(): void {
     sessionStorage.removeItem('forma-admin-access-token');
-    this.accessToken = null;
-    this.result = null;
+    this.accessToken.set(null);
+    this.result.set(null);
     this.password = '';
   }
 

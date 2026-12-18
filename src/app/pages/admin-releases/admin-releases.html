@@ -11,11 +11,11 @@
     <p>Sign in with an administrator account to publish the latest GitHub release to the website.</p>
   </section>
 
-  @if (errorMessage) {
-    <p class="notice notice-error" role="alert">{{ errorMessage }}</p>
+  @if (errorMessage()) {
+    <p class="notice notice-error" role="alert">{{ errorMessage() }}</p>
   }
 
-  @if (!accessToken) {
+  @if (!accessToken()) {
     <form class="admin-card" (ngSubmit)="login()">
       <h2>Administrator sign in</h2>
       <label>
@@ -38,8 +38,8 @@
           required
         />
       </label>
-      <button class="button" type="submit" [disabled]="busy">
-        {{ busy ? 'Verifying…' : 'Sign in' }}
+      <button class="button" type="submit" [disabled]="busy()">
+        {{ busy() ? 'Verifying…' : 'Sign in' }}
       </button>
       <p class="form-hint">Only accounts with the backend ADMIN role can access release publishing.</p>
     </form>
@@ -98,16 +98,16 @@
         Require users below the minimum version to update
       </label>
 
-      <button class="button" type="submit" [disabled]="busy">
-        {{ busy ? 'Checking GitHub…' : 'Sync release' }}
+      <button class="button" type="submit" [disabled]="busy()">
+        {{ busy() ? 'Checking GitHub…' : 'Sync release' }}
       </button>
     </form>
 
-    @if (result) {
+    @if (result(); as syncResult) {
       <section class="notice notice-success" aria-live="polite">
-        <h2>{{ result.created ? 'Release published' : 'Release details refreshed' }}</h2>
+        <h2>{{ syncResult.created ? 'Release published' : 'Release details refreshed' }}</h2>
         <p>
-          {{ result.release.versionName }} — build {{ result.release.versionCode }} is now
+          {{ syncResult.release.versionName }} — build {{ syncResult.release.versionCode }} is now
           available to visitors.
         </p>
       </section>
