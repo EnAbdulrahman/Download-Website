@@ -8,46 +8,61 @@
   <section class="releases-intro" aria-labelledby="releases-heading">
     <p class="eyebrow">FORMA FOR ANDROID</p>
     <h1 id="releases-heading">App releases.</h1>
-    <p>Download Forma directly to your Android device using the APK below.</p>
+    <p>Download the latest Forma Android release directly to your device.</p>
   </section>
 
-  <article class="release-card">
-    <div class="release-card-heading">
-      <div>
-        <p class="release-label"><span class="status-dot"></span> LATEST BUILD</p>
-        <h2>Forma <span>1.0.0</span></h2>
+  @if (loading()) {
+    <p class="release-state" role="status">Loading the latest release…</p>
+  } @else if (errorMessage()) {
+    <section class="release-state release-state-error" role="alert">
+      <h2>Releases are temporarily unavailable.</h2>
+      <p>{{ errorMessage() }}</p>
+      <button class="retry-button" type="button" (click)="loadRelease()">Try again</button>
+    </section>
+  } @else if (hasRelease()) {
+    @if (release(); as releaseInfo) {
+    <article class="release-card">
+      <div class="release-card-heading">
+        <div>
+          <p class="release-label"><span class="status-dot"></span> LATEST BUILD</p>
+          <h2>Forma <span>{{ releaseInfo.latestVersion }}</span></h2>
+        </div>
+        <span class="release-platform">ANDROID APK</span>
       </div>
-      <span class="release-platform">ANDROID APK</span>
-    </div>
 
-    <p class="release-description">
-      The current development build of Forma, ready to download and install on Android.
-    </p>
+      <p class="release-description">
+        {{ releaseInfo.releaseNotes || 'The latest Forma Android build is ready to download.' }}
+      </p>
 
-    <div class="release-details">
-      <span>Version <strong>1.0.0 (build 1)</strong></span>
-      <span>File size <strong>83.2 MB</strong></span>
-      <span>Package <strong>com.ft.forma</strong></span>
-    </div>
+      <div class="release-details">
+        <span>Build<strong>{{ releaseInfo.latestVersionCode }}</strong></span>
+        <span>File size<strong>{{ formattedFileSize() }}</strong></span>
+        <span>Published<strong>{{ publishedDate() }}</strong></span>
+        <span>Minimum supported build<strong>{{ releaseInfo.minimumSupportedVersionCode ?? '—' }}</strong></span>
+      </div>
 
-    <a
-      class="button release-download"
-      href="/downloads/forma-1.0.0-debug.apk"
-      download="Forma-1.0.0-debug.apk"
-    >
-      Download APK <span aria-hidden="true">↓</span>
-    </a>
+      @if (downloadUrl(); as url) {
+        <a class="button release-download" [href]="url">
+          Download APK <span aria-hidden="true">↓</span>
+        </a>
+      } @else {
+        <p class="release-note">The release is listed, but its download is not currently available.</p>
+      }
 
-    <p class="release-note">
-      This is a debug-signed development build for testing. It is not a production or Play Store
-      release.
-    </p>
-  </article>
+      <p class="release-note">
+        On Android, open the downloaded APK and follow the installation prompts. Your device may ask
+        you to allow installs from your browser.
+      </p>
+    </article>
+    }
+  } @else {
+    <section class="release-state">
+      <h2>No app release has been published yet.</h2>
+      <p>Please check back after the next Forma Android release is available.</p>
+    </section>
+  }
 
-  <p class="install-hint">
-    On Android, open the downloaded APK and follow the installation prompts. Your device may ask you
-    to allow installs from your browser.
-  </p>
+  <a class="admin-link" routerLink="/admin/releases">Admin release sign in</a>
 </main>
 
 <app-site-footer></app-site-footer>

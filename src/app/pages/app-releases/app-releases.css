@@ -101,6 +101,7 @@
   color: var(--muted);
   font-size: 15px;
   line-height: 1.7;
+  white-space: pre-line;
 }
 
 .release-details {
@@ -140,13 +141,58 @@
   line-height: 1.7;
 }
 
-.install-hint {
-  max-width: 610px;
-  margin: 22px auto 0;
+.release-state {
+  padding: clamp(24px, 5vw, 40px);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
   color: var(--muted);
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.7;
   text-align: center;
+}
+
+.release-state h2 {
+  margin-bottom: 10px;
+  color: var(--ink);
+  font-size: 21px;
+}
+
+.release-state p {
+  margin: 0;
+}
+
+.release-state-error {
+  border-color: #9c4d4d;
+}
+
+.retry-button {
+  margin-top: 20px;
+  padding: 10px 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-raised);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.retry-button:hover {
+  border-color: var(--green);
+  color: var(--green);
+}
+
+.admin-link {
+  display: block;
+  width: fit-content;
+  margin: 24px auto 0;
+  color: var(--muted);
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.admin-link:hover {
+  color: var(--green);
 }
 
 @media (max-width: 760px) {

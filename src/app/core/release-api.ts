@@ -85,7 +85,13 @@ export class ReleaseApi {
   }
 
   getDownloadUrl(path: string): string {
-    return new URL(path, `${this.baseUrl}/`).toString();
+    const url = new URL(path, `${this.baseUrl}/`);
+    const apiOrigin = new URL(this.baseUrl).origin;
+    if (url.origin !== apiOrigin || url.pathname !== '/api/app-updates/download') {
+      throw new Error('The API returned an invalid release download link.');
+    }
+
+    return url.toString();
   }
 
   private async request<T>(path: string, options: RequestInit = {}): Promise<T> {
