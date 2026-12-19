@@ -1,0 +1,67 @@
+<app-site-header></app-site-header>
+
+<main class="signin-main">
+  <a class="signin-back" routerLink="/">
+    <span aria-hidden="true">←</span> Back to Forma
+  </a>
+
+  <section class="signin-intro" aria-labelledby="signin-heading">
+    <p class="eyebrow">FORMA ACCOUNT</p>
+    <h1 id="signin-heading">Sign in.</h1>
+    <p>Sign in with your Forma account email and password.</p>
+  </section>
+
+  @if (errorMessage()) {
+    <p class="notice notice-error" role="alert">{{ errorMessage() }}</p>
+  }
+
+  @if (!authSession.isSignedIn()) {
+    <form class="signin-card" (ngSubmit)="submit()">
+      <h2>Welcome back</h2>
+      <label>
+        Email
+        <input
+          type="email"
+          name="email"
+          [(ngModel)]="email"
+          autocomplete="username"
+          required
+        />
+      </label>
+      <label>
+        Password
+        <input
+          type="password"
+          name="password"
+          [(ngModel)]="password"
+          autocomplete="current-password"
+          required
+        />
+      </label>
+      <button class="button" type="submit" [disabled]="busy()">
+        {{ busy() ? 'Signing in…' : 'Sign in' }}
+      </button>
+    </form>
+  } @else {
+    <section class="signin-card">
+      <div class="card-heading">
+        <h2>Signed in</h2>
+        <button class="text-button" type="button" (click)="signOut()">Sign out</button>
+      </div>
+      <p class="signed-in-user">
+        {{ authSession.user()?.name || authSession.user()?.email || 'Forma account' }}
+        @if (authSession.user()?.name && authSession.user()?.email) {
+          <span>({{ authSession.user()?.email }})</span>
+        }
+      </p>
+      <div class="signed-in-actions">
+        @if (authSession.isAdmin()) {
+          <a class="button" routerLink="/admin/releases">Open admin panel</a>
+        }
+        <a class="button button-secondary" routerLink="/">Back to home</a>
+      </div>
+    </section>
+  }
+</main>
+
+<app-site-footer></app-site-footer>

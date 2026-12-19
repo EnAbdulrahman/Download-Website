@@ -8,41 +8,32 @@
   <section class="admin-intro" aria-labelledby="admin-heading">
     <p class="eyebrow">FORMA ADMINISTRATION</p>
     <h1 id="admin-heading">Manage app releases.</h1>
-    <p>Sign in with an administrator account to publish the latest GitHub release to the website.</p>
+    <p>Publish the latest GitHub release to the website.</p>
   </section>
 
   @if (errorMessage()) {
     <p class="notice notice-error" role="alert">{{ errorMessage() }}</p>
   }
 
-  @if (!accessToken()) {
-    <form class="admin-card" (ngSubmit)="login()">
-      <h2>Administrator sign in</h2>
-      <label>
-        Email
-        <input
-          type="email"
-          name="email"
-          [(ngModel)]="email"
-          autocomplete="username"
-          required
-        />
-      </label>
-      <label>
-        Password
-        <input
-          type="password"
-          name="password"
-          [(ngModel)]="password"
-          autocomplete="current-password"
-          required
-        />
-      </label>
-      <button class="button" type="submit" [disabled]="busy()">
-        {{ busy() ? 'Verifying…' : 'Sign in' }}
-      </button>
-      <p class="form-hint">Only accounts with the backend ADMIN role can access release publishing.</p>
-    </form>
+  @if (authSession.initializing()) {
+    <p class="form-hint" role="status">Checking session…</p>
+  } @else if (!authSession.isSignedIn()) {
+    <section class="admin-card">
+      <h2>Sign in required</h2>
+      <p class="form-hint">Please sign in to continue.</p>
+      <a class="button" routerLink="/signin">Sign in</a>
+    </section>
+  } @else if (!authSession.isAdmin()) {
+    <section class="admin-card">
+      <div class="card-heading">
+        <h2>Access denied</h2>
+        <button class="text-button" type="button" (click)="logout()">Sign out</button>
+      </div>
+      <p class="form-hint">
+        Your signed-in account does not have the backend administrator role required for release publishing.
+      </p>
+      <a class="button" routerLink="/">Back to Forma</a>
+    </section>
   } @else {
     <form class="admin-card" (ngSubmit)="syncRelease()">
       <div class="card-heading">

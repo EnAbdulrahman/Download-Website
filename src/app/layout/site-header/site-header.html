@@ -5,6 +5,14 @@
   </a>
   <nav aria-label="Main navigation">
     <a class="nav-link" routerLink="/" fragment="about">About</a>
+    @if (authSession.isSignedIn()) {
+      @if (authSession.isAdmin()) {
+        <a class="nav-auth-link" routerLink="/admin/releases">Admin panel</a>
+      }
+      <button class="nav-auth-button" type="button" (click)="signOut()">Sign out</button>
+    } @else {
+      <a class="nav-auth-link" routerLink="/signin">Sign in</a>
+    }
     <a class="button button-small" routerLink="/releases"
       >Get the app <span aria-hidden="true">↗</span></a
     >

@@ -39,15 +39,33 @@ export interface SyncReleaseResponse {
   release: AppRelease;
 }
 
+export interface AuthUser {
+  id: string;
+  publicId: string;
+  name: string;
+  email: string;
+  createdAt: string;
+  emailVerified: boolean;
+}
+
+export interface LoginResult {
+  accessToken: string;
+  user: AuthUser | null;
+  isAdmin: boolean;
+}
+
+export type AdminCheckStatus = 'admin' | 'user' | 'unauthorized';
+
 interface LoginResponse {
   accessToken: string;
+  user?: AuthUser;
 }
 
 @Injectable({ providedIn: 'root' })
 export class ReleaseApi {
   private readonly baseUrl = API_BASE_URL.replace(/\/$/, '');
 
-  async loginAsAdmin(email: string, password: string): Promise<string> {
+  async login(email: string, password: string): Promise<LoginResult> {
     const response = await this.request<LoginResponse>('/api/auth/login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -58,8 +76,36 @@ export class ReleaseApi {
       throw new Error('The login response did not include an access token.');
     }
 
-    await this.verifyAdmin(response.accessToken);
-    return response.accessToken;
+    const roleStatus = await this.checkAdminStatus(response.accessToken);
+    if (roleStatus === 'unauthorized') {
+      throw new Error('Your session could not be verified.');
+    }
+
+    return {
+      accessToken: response.accessToken,
+      user: response.user ?? null,
+      isAdmin: roleStatus === 'admin',
+    };
+  }
+
+  async checkAdminStatus(accessToken: string): Promise<AdminCheckStatus> {
+    const response = await fetch(`${this.baseUrl}/api/admin/me`, {
+      headers: { Authorization: `Bearer ${accessToken}` },
+    });
+
+    if (response.ok) {
+      return 'admin';
+    }
+
+    if (response.status === 403) {
+      return 'user';
+    }
+
+    if (response.status === 401) {
+      return 'unauthorized';
+    }
+
+    throw new Error(`Request failed with status ${response.status}.`);
   }
 
   async verifyAdmin(accessToken: string): Promise<void> {

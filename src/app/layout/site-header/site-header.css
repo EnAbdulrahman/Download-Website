@@ -17,15 +17,29 @@
   gap: 32px;
 }
 
-.nav-link {
+.nav-link,
+.nav-auth-link {
   color: var(--ink);
   font-size: 15px;
   font-weight: 600;
   text-decoration: none;
 }
 
-.nav-link:hover {
+.nav-link:hover,
+.nav-auth-link:hover,
+.nav-auth-button:hover {
   color: var(--green);
+}
+
+.nav-auth-button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
 }
 
 .button-small {

@@ -1,9 +1,10 @@
 import { Component, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
+import { AuthSession } from '../../core/auth-session';
+import { ReleaseApi, SyncReleaseResponse } from '../../core/release-api';
 import { SiteFooter } from '../../layout/site-footer/site-footer';
 import { SiteHeader } from '../../layout/site-header/site-header';
-import { ReleaseApi, SyncReleaseResponse } from '../../core/release-api';
 
 @Component({
   imports: [FormsModule, RouterLink, SiteFooter, SiteHeader],
@@ -12,52 +13,24 @@ import { ReleaseApi, SyncReleaseResponse } from '../../core/release-api';
   templateUrl: './admin-releases.html',
 })
 export class AdminReleases implements OnInit {
-  email = '';
-  password = '';
   versionCode: number | null = null;
   minimumSupportedVersionCode = 0;
   forceUpdate = false;
   sha256 = '';
-  accessToken = signal<string | null>(null);
   result = signal<SyncReleaseResponse | null>(null);
   errorMessage = signal<string | null>(null);
   busy = signal(false);
 
-  constructor(private readonly releaseApi: ReleaseApi) {}
+  constructor(
+    readonly authSession: AuthSession,
+    private readonly releaseApi: ReleaseApi,
+    private readonly router: Router,
+  ) {}
 
-  ngOnInit(): void {
-    const token = sessionStorage.getItem('forma-admin-access-token');
-    if (!token) {
-      return;
-    }
-
-    this.busy.set(true);
-    this.releaseApi
-      .verifyAdmin(token)
-      .then(() => {
-        this.accessToken.set(token);
-      })
-      .catch((error: unknown) => {
-        sessionStorage.removeItem('forma-admin-access-token');
-        this.errorMessage.set(this.messageFor(error));
-      })
-      .finally(() => {
-        this.busy.set(false);
-      });
-  }
-
-  async login(): Promise<void> {
-    this.errorMessage.set(null);
-    this.busy.set(true);
-    try {
-      const token = await this.releaseApi.loginAsAdmin(this.email, this.password);
-      sessionStorage.setItem('forma-admin-access-token', token);
-      this.accessToken.set(token);
-      this.password = '';
-    } catch (error: unknown) {
-      this.errorMessage.set(this.messageFor(error));
-    } finally {
-      this.busy.set(false);
+  async ngOnInit(): Promise<void> {
+    await this.authSession.ensureRestored();
+    if (!this.authSession.isSignedIn()) {
+      await this.router.navigateByUrl('/signin');
     }
   }
 
@@ -77,9 +50,9 @@ export class AdminReleases implements OnInit {
       return;
     }
 
-    const token = this.accessToken();
-    if (!token) {
-      this.errorMessage.set('Please log in again before syncing a release.');
+    const token = this.authSession.accessToken();
+    if (!token || !this.authSession.isAdmin()) {
+      this.errorMessage.set('Please sign in with an administrator account before syncing a release.');
       return;
     }
 
@@ -100,10 +73,9 @@ export class AdminReleases implements OnInit {
   }
 
   logout(): void {
-    sessionStorage.removeItem('forma-admin-access-token');
-    this.accessToken.set(null);
+    this.authSession.signOut();
     this.result.set(null);
-    this.password = '';
+    void this.router.navigateByUrl('/');
   }
 
   private messageFor(error: unknown): string {
